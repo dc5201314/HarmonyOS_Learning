@@ -5,6 +5,7 @@ import {UserProfile} from '../components/UserProfile'
 import {UserList} from '../components/UserList'
 import { UserInfo } from '../model/UserInfo'
 import { DataWatchExample } from '../components/DataWatchExample'
+import { router } from '@kit.ArkUI'
 
 @Entry
 @Component
@@ -84,20 +85,60 @@ struct Index {
 
 
 
-  @Prop user:UserInfo = {
-    id: 111,
-    name: '张三',
-    age: 28,
-    avatar: $r('app.media.fj'),
-    email: 'zhangsan@qq.com',
-    active: false
-  }
+  // @Prop user:UserInfo = {
+  //   id: 111,
+  //   name: '张三',
+  //   age: 28,
+  //   avatar: $r('app.media.fj'),
+  //   email: 'zhangsan@qq.com',
+  //   active: false
+  // }
+  //
+  // build() {
+  //   Column(){
+  //     DataWatchExample()
+  //   }.padding(20)
+  //
+  // }
+  // 定义导航数据源
+  private pages: string[] = [
+    'ButtonPage', 'LoginPage', 'ProductListPage',
+    'SettingsPage', 'ImagePage', 'TextPage',
+    'TextInputPage', 'ListPage'
+  ];
 
   build() {
-    Column(){
-      DataWatchExample()
-    }.padding(20)
+    Column({ space: 10 }) {
+      // 导航标题
+      Text('组件案例导航')
+        .fontSize(24)
+        .fontColor('#0018A5')
+        .margin({ bottom: 20 })
 
+      // 导航列表
+      List({ space: 8 }) {
+        ForEach(this.pages, (item: string) => {
+          ListItem() {
+            Button(item)
+              .width('90%')
+              .height(60)
+              .type(ButtonType.Normal)
+              .backgroundColor('#007DFF')
+              .fontColor(Color.White)
+              .fontSize(18)
+              .borderRadius(8)
+              .onClick(() => {
+                router.pushUrl({ url: `pages/${item}` });
+              })
+          }
+        })
+      }
+      .width('100%')
+      .height('80%')
+    }
+    .padding(20)
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#F5F5F5')
   }
-
 }

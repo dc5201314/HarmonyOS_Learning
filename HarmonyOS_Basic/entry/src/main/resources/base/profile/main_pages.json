@@ -1,8 +1,13 @@
 {
   "src": [
+    "pages/ButtonPage",
     "pages/Index",
     "pages/LoginPage",
     "pages/ProductListPage",
-    "pages/SettingsPage"
+    "pages/SettingsPage",
+    "pages/ImagePage",
+    "pages/TextPage",
+    "pages/TextInputPage",
+    "pages/ListPage"
   ]
 }
